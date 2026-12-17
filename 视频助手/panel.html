@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>视频助手</title>
+  <link rel="stylesheet" href="panel.css">
+  <script type="module" src="panel.mjs"></script>
+</head>
+<body>
+  <header class="toolbar">
+    <h1>视频助手 <small id="version" class="version"></small></h1>
+    <div class="toolbar-actions">
+      <a class="quiet" href="save-settings.html" target="_blank" rel="noopener">保存位置</a>
+      <label><input id="follow" type="checkbox" checked> 跟随播放</label>
+      <button id="clear" class="quiet" type="button">清空列表</button>
+    </div>
+  </header>
+  <main>
+    <section class="preview" aria-label="视频预览">
+      <div class="screen">
+        <video id="preview" controls playsinline preload="metadata" hidden></video>
+        <div id="placeholder" class="placeholder">选中一条视频，在这里预览</div>
+      </div>
+      <div class="preview-footer">
+        <div class="selection">
+          <strong id="selected-name">还未选择视频</strong>
+          <span id="selected-info"></span>
+        </div>
+        <div class="actions">
+          <button id="play" class="quiet" type="button" disabled>预览</button>
+          <button id="save" class="primary" type="button" disabled>保存视频</button>
+        </div>
+      </div>
+      <div class="feedback">
+        <p id="notice" role="status" class="notice" hidden></p>
+        <a id="open" target="_blank" rel="noopener noreferrer" hidden>在新标签页打开</a>
+      </div>
+      <div class="cache">
+        <div class="cache-actions">
+          <button id="capture-start" class="quiet" type="button" disabled>捕捉缓存</button>
+          <button id="capture-bind" class="quiet" type="button" hidden>锁定当前视频</button>
+          <button id="capture-cancel" class="quiet" type="button" hidden>清除缓存</button>
+        </div>
+        <p id="capture-status" class="notice" role="status" hidden></p>
+        <div id="capture-files" class="cache-actions"></div>
+        <p id="capture-feedback" class="notice" role="status" hidden></p>
+        <a id="capture-settings" class="settings-link" target="_blank" rel="noopener" hidden>打开保存设置</a>
+      </div>
+    </section>
+    <section class="library" aria-labelledby="list-title">
+      <div class="list-heading">
+        <h2 id="list-title">发现的视频</h2>
+        <label><input id="played-only" type="checkbox"> 仅已播放</label>
+      </div>
+      <p id="playback-status" class="playback-status" role="status" hidden></p>
+      <p id="empty" class="empty">在小程序里播放视频后，这里会显示媒体请求。</p>
+      <ul id="videos" class="videos" aria-label="发现的视频"></ul>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Telegram 视频助手",
+  "version": "1.4.0",
+  "minimum_chrome_version": "126",
+  "description": "在 Telegram Web 的开发者工具中定位、预览和保存单条视频。",
+  "devtools_page": "devtools.html",
+  "permissions": ["downloads"],
+  "optional_host_permissions": ["https://*/*"],
+  "options_ui": { "page": "save-settings.html", "open_in_tab": true }
+}
